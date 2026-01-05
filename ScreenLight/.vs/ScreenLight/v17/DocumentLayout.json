@@ -1,0 +1,37 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\TestCode\\ScreenLight\\ScreenLight\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{0E95FB68-0807-4D16-8051-466727363D86}|ScreenLight.vcxproj|D:\\TestCode\\ScreenLight\\ScreenLight\\ScreenLight.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{0E95FB68-0807-4D16-8051-466727363D86}|ScreenLight.vcxproj|solutionrelative:ScreenLight.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "ScreenLight.cpp",
+              "DocumentMoniker": "D:\\TestCode\\ScreenLight\\ScreenLight\\ScreenLight.cpp",
+              "RelativeDocumentMoniker": "ScreenLight.cpp",
+              "ToolTip": "D:\\TestCode\\ScreenLight\\ScreenLight\\ScreenLight.cpp",
+              "RelativeToolTip": "ScreenLight.cpp",
+              "ViewState": "AgIAAK4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-01-05T02:27:51.645Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
