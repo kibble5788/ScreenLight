@@ -55,3 +55,14 @@ ScreenLight 是一个 Windows 桌面应用程序，用于调节外接扩展显�
 2. WHEN a monitor does not support brightness control THEN the ScreenLight SHALL immediately release its handle
 3. WHEN enumerating monitors THEN the ScreenLight SHALL properly allocate and deallocate memory for monitor structures
 
+### Requirement 5
+
+**User Story:** As a user, I want brightness control to work reliably after system events, so that I can adjust brightness even after the monitor wakes from sleep or the system restarts.
+
+#### Acceptance Criteria
+
+1. WHEN the monitor wakes from sleep or power-saving mode THEN the ScreenLight SHALL re-establish DDC/CI communication and restore brightness control functionality
+2. WHEN the system resumes from sleep or hibernation THEN the ScreenLight SHALL re-enumerate monitors and update the monitor list
+3. WHEN a monitor handle becomes invalid due to system events THEN the ScreenLight SHALL detect the failure and attempt to re-acquire valid handles
+4. WHEN the user attempts to adjust brightness after a system event THEN the ScreenLight SHALL verify handle validity before sending DDC/CI commands
+

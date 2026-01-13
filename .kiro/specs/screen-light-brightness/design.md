@@ -129,14 +129,77 @@ int g_nCurrentMonitor = -1;           // 当前选中的显示器索引
 
 **Validates: Requirements 4.1, 4.2**
 
+### Property 6: Handle validity before DDC/CI operations
+
+*For any* brightness adjustment operation, the system SHALL verify that the monitor handle is valid before calling SetMonitorBrightness, and SHALL re-initialize if invalid.
+
+**Validates: Requirements 5.3, 5.4**
+
+### Property 7: Monitor re-enumeration after system events
+
+*For any* system power event (resume from sleep/hibernation), the system SHALL clear existing monitor handles, re-enumerate all monitors, and update the UI to reflect the current state.
+
+**Validates: Requirements 5.1, 5.2**
+
+## System Event Handling
+
+### Power Management Events
+
+应用程序需要监听 Windows 电源管理事件来处理显示器休眠和系统休眠/恢复：
+
+```cpp
+// 在 WndProc 中处理电源事件
+case WM_POWERBROADCAST:
+    if (wParam == PBT_APMRESUMEAUTOMATIC || wParam == PBT_APMRESUMESUSPEND)
+    {
+        // 系统从休眠/睡眠恢复
+        ReinitializeMonitors(hWnd);
+    }
+    break;
+```
+
+### Monitor Handle Validation
+
+在每次 DDC/CI 操作前验证句柄有效性：
+
+```cpp
+BOOL SetBrightnessWithValidation(int monitorIndex, DWORD brightness)
+{
+    if (monitorIndex < 0 || monitorIndex >= g_Monitors.size())
+        return FALSE;
+    
+    MonitorInfo& mon = g_Monitors[monitorIndex];
+    
+    // 尝试设置亮度
+    if (!SetMonitorBrightness(mon.hPhysicalMonitor, brightness))
+    {
+        // 失败时尝试重新初始化
+        ReinitializeMonitors(g_hMainWnd);
+        return FALSE;
+    }
+    return TRUE;
+}
+```
+
+### Re-initialization Strategy
+
+当检测到句柄失效时的重新初始化流程：
+
+1. 清理所有现有句柄
+2. 重新枚举显示器
+3. 更新 UI（下拉框和滑动条）
+4. 保持用户当前选择（如果该显示器仍然存在）
+
 ## Error Handling
 
 | 场景 | 处理方式 |
 |------|----------|
 | 无扩展显示器 | 显示提示信息，禁用滑动条和下拉框 |
 | DDC/CI 不支持 | 跳过该显示器，不加入列表 |
-| 亮度设置失败 | 静默失败，保持 UI 状态 |
+| 亮度设置失败 | 尝试重新初始化显示器，如果仍失败则静默失败 |
 | 内存分配失败 | 跳过当前显示器，继续枚举 |
+| 系统休眠恢复 | 自动重新枚举显示器并更新 UI |
+| 句柄失效 | 检测失败并触发重新初始化 |
 
 ## Testing Strategy
 

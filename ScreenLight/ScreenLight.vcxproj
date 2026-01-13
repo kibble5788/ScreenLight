@@ -145,6 +145,7 @@
   <ItemGroup>
     <Image Include="ScreenLight.ico" />
     <Image Include="small.ico" />
+    <Image Include="wechat.bmp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

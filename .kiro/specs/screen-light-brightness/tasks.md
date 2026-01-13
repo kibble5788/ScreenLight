@@ -135,6 +135,56 @@
     - Call CleanupMonitors before PostQuitMessage
     - _Requirements: 4.1_
 
-- [ ] 7. Final Checkpoint - Make sure all tests are passing
+- [-] 7. Implement system event handling for monitor re-initialization
+
+
+
+
+
+
+  - [x] 7.1 Add WM_POWERBROADCAST message handler
+
+
+    - Handle PBT_APMRESUMEAUTOMATIC and PBT_APMRESUMESUSPEND events
+    - Call re-initialization function when system resumes from sleep/hibernation
+    - _Requirements: 5.2_
+
+
+
+  - [ ] 7.2 Implement ReinitializeMonitors function
+    - Save current monitor selection index
+    - Call CleanupMonitors to release existing handles
+    - Call InitMonitors to re-enumerate displays
+    - Update combo box with new monitor list
+    - Restore previous selection if monitor still exists, otherwise select first monitor
+    - Update slider and label to reflect current state
+    - _Requirements: 5.1, 5.2_
+
+  - [ ]* 7.3 Write property test for monitor re-enumeration
+    - **Property 7: Monitor re-enumeration after system events**
+
+    - **Validates: Requirements 5.1, 5.2**
+
+  - [x] 7.4 Implement SetBrightnessWithValidation function
+
+    - Validate monitor index is in range
+    - Attempt to set brightness via SetMonitorBrightness
+    - If SetMonitorBrightness fails, call ReinitializeMonitors
+    - Return success/failure status
+    - _Requirements: 5.3, 5.4_
+
+
+
+
+  - [ ] 7.5 Update WM_HSCROLL handler to use validated brightness setting
+    - Replace direct SetMonitorBrightness call with SetBrightnessWithValidation
+    - Handle failure case gracefully
+    - _Requirements: 5.3, 5.4_
+
+  - [ ]* 7.6 Write property test for handle validation
+    - **Property 6: Handle validity before DDC/CI operations**
+    - **Validates: Requirements 5.3, 5.4**
+
+- [ ] 8. Final Checkpoint - Make sure all tests are passing
   - Ensure all tests pass, ask the user if questions arise.
 
